@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Network Explorer
+
+Visualize and manage investor relationship networks through an interactive force-directed graph. Built for VCs, analysts, and anyone mapping complex relationship ecosystems.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env
+npx prisma migrate dev
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` and sign in:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Admin** — admin@example.com / admin123
+- **Viewer** — user@example.com / user123
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What It Does
 
-## Learn More
+- **Network Graph** — Interactive force-directed visualization with zoom, pan, and click-to-explore
+- **Entity Management** — Track investors, companies, funds, and people
+- **Relationship Mapping** — investments, partnerships, board seats, advisory roles
+- **Role-Based Access** — Admins manage data; viewers explore the network
+- **Import/Export** — Bulk JSON import and full data export
+- **Dark Mode** — System-aware theme switching
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Layer | Tech |
+|-------|------|
+| Framework | Next.js 16, TypeScript, App Router |
+| Database | SQLite (Prisma ORM, swappable to PostgreSQL) |
+| Auth | NextAuth.js with JWT sessions |
+| Graph | react-force-graph-2d |
+| UI | Tailwind CSS, shadcn/ui |
+| Validation | Zod |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API
 
-## Deploy on Vercel
+```
+GET/POST   /api/entities          — list, create
+GET/PUT/DEL /api/entities/:id     — read, update, delete
+GET/POST   /api/relationships     — list, create
+GET/PUT/DEL /api/relationships/:id
+GET        /api/graph             — nodes + links for visualization
+POST       /api/import            — bulk JSON import (admin)
+GET        /api/export            — full data export (admin)
+GET/POST   /api/admin/users       — user management (admin)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## PostgreSQL
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Switch from SQLite by changing the provider in `prisma/schema.prisma` to `postgresql`, updating `DATABASE_URL` in `.env`, and running `npx prisma migrate dev`.
+
+A `docker-compose.yml` is included for local PostgreSQL.
+
+## License
+
+MIT
